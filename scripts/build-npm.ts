@@ -9,6 +9,7 @@ await build({
 	entryPoints: [
 		"./src/index.ts",
 		{ name: "./jsx-runtime", path: "./src/jsx-runtime.ts" },
+		{ name: "./jsx-dev-runtime", path: "./src/jsx-dev-runtime.ts" },
 		{ name: "./selector", path: "./src/selector.ts" },
 		...Array.from(expandGlobSync("./src/transformers/*.ts")).map((ent) => ({
 			name: `./transformers/${ent.name.split(".")[0]}`,
