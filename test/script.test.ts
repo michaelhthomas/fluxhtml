@@ -1,6 +1,5 @@
 import { parse, render, walk, ELEMENT_NODE } from "../src/index.ts";
-import { describe, it } from "jsr:@std/testing/bdd";
-import { expect } from "jsr:@std/expect";
+import { describe, it, expect } from "vite-plus/test";
 
 describe("script", () => {
 	it("works for elements", async () => {

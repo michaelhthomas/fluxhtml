@@ -1,7 +1,6 @@
 /** @jsxImportSource $self */
 
-import { expect } from "jsr:@std/expect";
-import { describe, it } from "jsr:@std/testing/bdd";
+import { expect, describe, it } from "vite-plus/test";
 import { render } from "../src/index.ts";
 
 describe("jsx", () => {
@@ -18,7 +17,6 @@ describe("jsx", () => {
 		expect(value).toEqual("<h1><div></div></h1>");
 	});
 	it("attrs", async () => {
-		// biome-ignore lint/a11y/useHeadingContent: test
 		const value = await render(<h1 hey="ya" />);
 		expect(value).toEqual(`<h1 hey="ya"></h1>`);
 	});

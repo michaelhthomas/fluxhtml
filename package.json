@@ -2,28 +2,78 @@
   "name": "fluxhtml",
   "version": "1.2.0",
   "description": "Easily parse, transform, and serialize HTML-like markup languages.",
+  "type": "module",
+  "keywords": [
+    "html",
+    "manipulation",
+    "template"
+  ],
+  "homepage": "https://github.com/michaelhthomas/fluxhtml#README",
+  "bugs": {
+    "url": "https://github.com/michaelhthomas/fluxhtml/issues"
+  },
+  "license": "MIT",
+  "author": "Michael Thomas",
   "repository": {
     "type": "git",
     "url": "https://github.com/michaelhthomas/fluxhtml"
   },
-  "bugs": {
-    "url": "https://github.com/michaelhthomas/fluxhtml/issues"
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./jsx-dev-runtime": {
+      "import": "./dist/jsx-dev-runtime.mjs",
+      "require": "./dist/jsx-dev-runtime.cjs"
+    },
+    "./jsx-runtime": {
+      "import": "./dist/jsx-runtime.mjs",
+      "require": "./dist/jsx-runtime.cjs"
+    },
+    "./selector": {
+      "import": "./dist/selector.mjs",
+      "require": "./dist/selector.cjs"
+    },
+    "./transformers/sanitize": {
+      "import": "./dist/transformers/sanitize.mjs",
+      "require": "./dist/transformers/sanitize.cjs"
+    },
+    "./transformers/swap": {
+      "import": "./dist/transformers/swap.mjs",
+      "require": "./dist/transformers/swap.cjs"
+    },
+    "./package.json": "./package.json"
   },
-  "homepage": "https://github.com/michaelhthomas/fluxhtml#README",
-  "keywords": [
-    "html",
-    "template",
-    "manipulation"
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
-  "author": "Michael Thomas",
-  "license": "MIT",
+  "scripts": {
+    "check": "vp check",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "test": "vp test",
+    "prepare": "vp config",
+    "prepack": "vp pack"
+  },
   "dependencies": {
     "css-select": "^5.1.0",
     "htmlparser2": "^9.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
     "@types/markdown-it": "^14.1.2",
-    "markdown-it": "^14.1.0"
-  }
+    "@types/node": "^26.6.12",
+    "glob": "^15.0.17",
+    "jsr": "0.16.1",
+    "markdown-it": "^14.1.0",
+    "typescript": "^7.1.2",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@12.9.0",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts"
 }

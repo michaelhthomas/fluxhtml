@@ -35,9 +35,9 @@ import { ELEMENT_NODE, parse, walk } from "fluxhtml";
 
 const ast = parse(`<h1>Hello world!</h1>`);
 await walk(ast, async (node) => {
-  if (node.type === ELEMENT_NODE && node.name === "script") {
-    throw new Error("Found a script!");
-  }
+	if (node.type === ELEMENT_NODE && node.name === "script") {
+		throw new Error("Found a script!");
+	}
 });
 ```
 
@@ -50,9 +50,9 @@ import { ELEMENT_NODE, parse, walkSync } from "fluxhtml";
 
 const ast = parse(`<h1>Hello world!</h1>`);
 walkSync(ast, (node) => {
-  if (node.type === ELEMENT_NODE && node.name === "script") {
-    throw new Error("Found a script!");
-  }
+	if (node.type === ELEMENT_NODE && node.name === "script") {
+		throw new Error("Found a script!");
+	}
 });
 ```
 
@@ -82,11 +82,11 @@ import swap from "fluxhtml/transformers/swap";
 import sanitize from "fluxhtml/transformers/sanitize";
 
 const output = await transform(`<h1>Hello world!</h1>`, [
-  swap({
-    h1: "h2",
-    h3: (props, children) => html`<h2 class="ultra">${children}</h2>`,
-  }),
-  sanitize({ allowElements: ["h1", "h2", "h3"] }),
+	swap({
+		h1: "h2",
+		h3: (props, children) => html`<h2 class="ultra">${children}</h2>`,
+	}),
+	sanitize({ allowElements: ["h1", "h2", "h3"] }),
 ]);
 
 console.log(output); // <h2>Hello world!</h2>

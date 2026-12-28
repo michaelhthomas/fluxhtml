@@ -27,9 +27,7 @@ export interface SanitizeOptions {
 	allowComments?: boolean;
 }
 
-function resolveSantizeOptions(
-	sanitize?: SanitizeOptions,
-): Required<SanitizeOptions> {
+function resolveSantizeOptions(sanitize?: SanitizeOptions): Required<SanitizeOptions> {
 	if (sanitize === undefined) {
 		return {
 			allowElements: [] as string[],

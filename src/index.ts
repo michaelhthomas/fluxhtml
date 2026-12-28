@@ -160,20 +160,10 @@ export type DoctypeNode = LiteralNode & {
  *   // node is `ElementNode`
  * }
  */
-export type Node =
-	| DocumentNode
-	| ElementNode
-	| TextNode
-	| CommentNode
-	| DoctypeNode;
+export type Node = DocumentNode | ElementNode | TextNode | CommentNode | DoctypeNode;
 
 function isNode(obj: unknown): obj is Node {
-	return (
-		typeof obj === "object" &&
-		obj != null &&
-		NodeSymbol in obj &&
-		obj[NodeSymbol] === true
-	);
+	return typeof obj === "object" && obj != null && NodeSymbol in obj && obj[NodeSymbol] === true;
 }
 /**
  * Type representing any node which has child nodes.
@@ -296,10 +286,7 @@ export function __unsafeHTML(str: string): UnsafeHTML {
  * @param node Node to assign a custom render function.
  * @param fn Render function.
  */
-export function __unsafeRenderFn(
-	node: ElementNode,
-	fn: RenderFunction,
-): ElementNode {
+export function __unsafeRenderFn(node: ElementNode, fn: RenderFunction): ElementNode {
 	Object.defineProperty(node, RenderFn, {
 		value: fn,
 		enumerable: false,
@@ -315,11 +302,7 @@ export type Visitor = (
 	index?: number,
 ) => void | Promise<void>;
 
-export type VisitorSync = (
-	node: Node,
-	parent?: NodeWithChildren,
-	index?: number,
-) => void;
+export type VisitorSync = (node: Node, parent?: NodeWithChildren, index?: number) => void;
 
 /**
  * Traverse the AST of the provided node, running an asynchronous callback for
@@ -418,11 +401,7 @@ export function html(
 			buf = buf.slice(0, -3).trimEnd();
 			buf += attrs(expr).value;
 		} // attributes
-		else if (
-			typeof expr === "object" &&
-			AttrString in expr &&
-			expr[AttrString]
-		) {
+		else if (typeof expr === "object" && AttrString in expr && expr[AttrString]) {
 			buf = buf.trimEnd();
 			buf += expr.value;
 		} // unsafe HTML
@@ -454,9 +433,7 @@ function renderElementSync(node: ElementNode): string {
 	if (RenderFn in node && node[RenderFn] != null) {
 		const value = node[RenderFn](attributes, children);
 		if (value instanceof Promise) {
-			throw new Error(
-				"Called renderElementSync on a tree containing async elements.",
-			);
+			throw new Error("Called renderElementSync on a tree containing async elements.");
 		}
 		if (isUnsafe(value)) return value.value;
 		return escapeHTML(String(value));
@@ -504,9 +481,7 @@ function renderLeaf(node: TextNode | CommentNode | DoctypeNode) {
  */
 export async function render(node: Node | Node[]): Promise<string> {
 	if (Array.isArray(node)) {
-		return Promise.all(node.map((child) => render(child))).then((res) =>
-			res.join(""),
-		);
+		return Promise.all(node.map((child) => render(child))).then((res) => res.join(""));
 	}
 	switch (node.type) {
 		case DOCUMENT_NODE:
@@ -577,10 +552,7 @@ export async function transform(
  * @returns String containing the transformed markup
  * @throws If the transformed document contains asynchronous elements
  */
-export function transformSync(
-	markup: string | Node,
-	transformers: TransformerSync[] = [],
-): string {
+export function transformSync(markup: string | Node, transformers: TransformerSync[] = []): string {
 	if (!Array.isArray(transformers)) {
 		throw new Error(
 			`Invalid second argument for \`transform\`! Expected \`Transformer[]\` but got \`${typeof transformers}\``,
@@ -611,9 +583,7 @@ export function createVNode(
 		[NodeSymbol]: true,
 		type: ELEMENT_NODE,
 		name: typeof type === "function" ? type.name : type,
-		attributes: Object.fromEntries(
-			Object.entries(attributes).map(([k, v]) => [k, String(v)]),
-		),
+		attributes: Object.fromEntries(Object.entries(attributes).map(([k, v]) => [k, String(v)])),
 		children: (Array.isArray(children) ? children : [children]).map((child) => {
 			if (typeof child === "string") {
 				return {

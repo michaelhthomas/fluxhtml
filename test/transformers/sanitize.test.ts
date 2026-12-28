@@ -1,5 +1,4 @@
-import { describe, it } from "jsr:@std/testing/bdd";
-import { expect } from "jsr:@std/expect";
+import { describe, it, expect } from "vite-plus/test";
 
 import sanitize from "../../src/transformers/sanitize.ts";
 import { transform } from "../../src/index.ts";
@@ -12,23 +11,17 @@ describe("sanitize", () => {
 	});
 	it("block", async () => {
 		const input = "<h1>Hello world!</h1>";
-		const output = await transform(input, [
-			sanitize({ blockElements: ["h1"] }),
-		]);
+		const output = await transform(input, [sanitize({ blockElements: ["h1"] })]);
 		expect(output).toEqual("Hello world!");
 	});
 	it("allow", async () => {
 		const input = `<script>console.log("pwnd")</script>`;
-		const output = await transform(input, [
-			sanitize({ allowElements: ["script"] }),
-		]);
+		const output = await transform(input, [sanitize({ allowElements: ["script"] })]);
 		expect(output).toEqual('<script>console.log("pwnd")</script>');
 	});
 	it("allow drops everything else", async () => {
 		const input = "<h1>Hello world!</h1><h4>This is not allowed</h4>";
-		const output = await transform(input, [
-			sanitize({ allowElements: ["h1", "h2", "h3"] }),
-		]);
+		const output = await transform(input, [sanitize({ allowElements: ["h1", "h2", "h3"] })]);
 		expect(output).toEqual("<h1>Hello world!</h1>");
 	});
 	it("drop script by default", async () => {
@@ -43,23 +36,17 @@ describe("sanitize", () => {
 	});
 	it("attribute drop", async () => {
 		const input = `<h1 no="way">Hello world!</h1>`;
-		const output = await transform(input, [
-			sanitize({ dropAttributes: { no: ["h1"] } }),
-		]);
+		const output = await transform(input, [sanitize({ dropAttributes: { no: ["h1"] } })]);
 		expect(output).toEqual("<h1>Hello world!</h1>");
 	});
 	it("attribute drop *", async () => {
 		const input = `<h1 no="way">Hello world!</h1>`;
-		const output = await transform(input, [
-			sanitize({ dropAttributes: { no: ["*"] } }),
-		]);
+		const output = await transform(input, [sanitize({ dropAttributes: { no: ["*"] } })]);
 		expect(output).toEqual("<h1>Hello world!</h1>");
 	});
 	it("attribute allow", async () => {
 		const input = `<h1 yes="way">Hello world!</h1>`;
-		const output = await transform(input, [
-			sanitize({ allowAttributes: { yes: ["h1"] } }),
-		]);
+		const output = await transform(input, [sanitize({ allowAttributes: { yes: ["h1"] } })]);
 		expect(output).toEqual('<h1 yes="way">Hello world!</h1>');
 	});
 	it("attribute allow", async () => {
@@ -74,16 +61,12 @@ describe("sanitize", () => {
 	});
 	it("gracefully handles invalid drop", async () => {
 		const input = `<a href=\"https://example.com\">Hello world!</a>`;
-		const output = await transform(input, [
-			sanitize({ dropAttributes: { nonexistent: ["a"] } }),
-		]);
+		const output = await transform(input, [sanitize({ dropAttributes: { nonexistent: ["a"] } })]);
 		expect(output).toEqual(`<a href=\"https://example.com\">Hello world!</a>`);
 	});
 	it("gracefully handles invalid allow", async () => {
 		const input = `<a href=\"https://example.com\">Hello world!</a>`;
-		const output = await transform(input, [
-			sanitize({ allowAttributes: { nonexistent: ["a"] } }),
-		]);
+		const output = await transform(input, [sanitize({ allowAttributes: { nonexistent: ["a"] } })]);
 		expect(output).toEqual(`<a href=\"https://example.com\">Hello world!</a>`);
 	});
 });

@@ -5,17 +5,17 @@ on:
   pull_request:
     branches:
       - main
- 
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: denoland/setup-deno@v2
+      - uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          deno-version: v2.4.2
-      - run: deno install
-      - run: deno task format:check
-        name: Check Format
-      - run: deno task lint
-        name: Lint
+          node-version: "24"
+          cache: true
+      - run: vp check
+      - run: vp test
+      - run: vp pack
+      - run: pnpm exec jsr publish --dry-run

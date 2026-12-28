@@ -1,6 +1,5 @@
 import { Fragment, createVNode } from "./index.ts";
 
-// deno-lint-ignore no-namespace
 export namespace JSX {
 	export interface IntrinsicElements {
 		[elemName: string]: unknown;
@@ -13,9 +12,4 @@ export namespace JSX {
 	}
 }
 
-export {
-	createVNode as jsx,
-	createVNode as jsxs,
-	createVNode as jsxDEV,
-	Fragment,
-};
+export { createVNode as jsx, createVNode as jsxs, createVNode as jsxDEV, Fragment };

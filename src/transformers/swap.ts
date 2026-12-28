@@ -1,9 +1,4 @@
-import {
-	type ElementNode,
-	RenderFn,
-	type RenderFunction,
-	type TransformerSync,
-} from "../index.ts";
+import { type ElementNode, RenderFn, type RenderFunction, type TransformerSync } from "../index.ts";
 import { __unsafeRenderFn, type Node } from "../index.ts";
 import { querySelectorAll } from "../selector.ts";
 

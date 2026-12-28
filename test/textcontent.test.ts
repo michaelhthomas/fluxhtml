@@ -1,57 +1,53 @@
-import { assertEquals } from "@std/assert";
 import { parse, textContent } from "../src/index.ts";
+import { describe, it, expect } from "vite-plus/test";
 
-Deno.test("textContent", async (t) => {
-	await t.step("extracts text from simple element", () => {
+describe("textContent", () => {
+	it("extracts text from simple element", () => {
 		const doc = parse("<p>Hello world</p>");
-		assertEquals(textContent(doc), "Hello world");
+		expect(textContent(doc)).toBe("Hello world");
 	});
 
-	await t.step("extracts text from nested elements", () => {
-		const doc = parse(
-			"<div><h1>Title</h1><p>Paragraph with <span>nested</span> text</p></div>",
-		);
-		assertEquals(textContent(doc), "TitleParagraph with nested text");
+	it("extracts text from nested elements", () => {
+		const doc = parse("<div><h1>Title</h1><p>Paragraph with <span>nested</span> text</p></div>");
+		expect(textContent(doc)).toBe("TitleParagraph with nested text");
 	});
 
-	await t.step("handles br elements as newlines", () => {
+	it("handles br elements as newlines", () => {
 		const doc = parse("<div>Before<br>After</div>");
-		assertEquals(textContent(doc), "Before\nAfter");
+		expect(textContent(doc)).toBe("Before\nAfter");
 	});
 
-	await t.step("handles multiple br elements", () => {
+	it("handles multiple br elements", () => {
 		const doc = parse("<div>Line 1<br><br>Line 3</div>");
-		assertEquals(textContent(doc), "Line 1\n\nLine 3");
+		expect(textContent(doc)).toBe("Line 1\n\nLine 3");
 	});
 
-	await t.step("returns empty string for elements with no text", () => {
+	it("returns empty string for elements with no text", () => {
 		const doc = parse(`<div><img src="test.jpg"><input type="text"></div>`);
-		assertEquals(textContent(doc), "");
+		expect(textContent(doc)).toBe("");
 	});
 
-	await t.step("handles mixed content", () => {
-		const doc = parse(
-			"<div>Text<span>More text</span><br>After break<!-- comment --></div>",
-		);
-		assertEquals(textContent(doc), "TextMore text\nAfter break");
+	it("handles mixed content", () => {
+		const doc = parse("<div>Text<span>More text</span><br>After break<!-- comment --></div>");
+		expect(textContent(doc)).toBe("TextMore text\nAfter break");
 	});
 
-	await t.step("works with plain text nodes", () => {
+	it("works with plain text nodes", () => {
 		const doc = parse("Just plain text");
-		assertEquals(textContent(doc), "Just plain text");
+		expect(textContent(doc)).toBe("Just plain text");
 	});
 
-	await t.step("handles empty document", () => {
+	it("handles empty document", () => {
 		const doc = parse("");
-		assertEquals(textContent(doc), "");
+		expect(textContent(doc)).toBe("");
 	});
 
-	await t.step("ignores comments", () => {
+	it("ignores comments", () => {
 		const doc = parse("<p>Before<!-- this is a comment -->After</p>");
-		assertEquals(textContent(doc), "BeforeAfter");
+		expect(textContent(doc)).toBe("BeforeAfter");
 	});
 
-	await t.step("works with deeply nested structure", () => {
+	it("works with deeply nested structure", () => {
 		const doc = parse(`
 			<article>
 				<header>
@@ -65,8 +61,7 @@ Deno.test("textContent", async (t) => {
 			</article>
 		`);
 		const result = textContent(doc);
-		assertEquals(
-			result,
+		expect(result).toBe(
 			"\n\t\t\t\n\t\t\t\t\n\t\t\t\t\tArticle Title\n\t\t\t\t\t2023-01-01\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tFirst paragraph with emphasis and strong text.\n\t\t\t\t\tSecond paragraph\nwith line break.\n\t\t\t\t\n\t\t\t\n\t\t",
 		);
 	});
