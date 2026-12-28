@@ -1,7 +1,6 @@
 import { html, transform, type RenderFunction } from "../../src/index.ts";
 import swap, { type SwapComponents } from "../../src/transformers/swap.ts";
-import { describe, it } from "jsr:@std/testing/bdd";
-import { expect } from "jsr:@std/expect";
+import { describe, it, expect } from "vite-plus/test";
 
 describe("swap HTML api", () => {
 	it("function for element", async () => {
@@ -40,7 +39,6 @@ describe("swap HTML api", () => {
 	});
 	it("async Component", async () => {
 		const components: SwapComponents = {
-			// deno-lint-ignore require-await
 			Title: async (_, children) => html`<span>${children}</span>`,
 		};
 		const input = "<Title>Hello world!</Title>";
@@ -51,20 +49,15 @@ describe("swap HTML api", () => {
 	it("readme example", async () => {
 		const Title: RenderFunction = (props, children) =>
 			html`<h1 class="ultra" ...${props}>${children}</h1>`;
-		const output = await transform("<h1>Hello world!</h1>", [
-			swap({ h1: Title }),
-		]);
+		const output = await transform("<h1>Hello world!</h1>", [swap({ h1: Title })]);
 		expect(output).toEqual(`<h1 class="ultra">Hello world!</h1>`);
 	});
 	it("transforms custom components", async () => {
 		const CustomElement: RenderFunction = (props, children) =>
 			html`<custom-element class="ultra" ...${props}>${children}</custom-element>`;
-		const output = await transform(
-			"<custom-element>Hello world!</custom-element>",
-			[swap({ "custom-element": CustomElement })],
-		);
-		expect(output).toEqual(
-			`<custom-element class="ultra">Hello world!</custom-element>`,
-		);
+		const output = await transform("<custom-element>Hello world!</custom-element>", [
+			swap({ "custom-element": CustomElement }),
+		]);
+		expect(output).toEqual(`<custom-element class="ultra">Hello world!</custom-element>`);
 	});
 });

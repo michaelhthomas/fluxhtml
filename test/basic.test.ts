@@ -1,6 +1,5 @@
 import { type ElementNode, ELEMENT_NODE, parse, render } from "../src/index.ts";
-import { describe, it, test } from "jsr:@std/testing/bdd";
-import { expect } from "jsr:@std/expect";
+import { describe, it, test, expect } from "vite-plus/test";
 
 test("sanity", () => {
 	expect(typeof parse).toBe("function");

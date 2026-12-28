@@ -1,6 +1,5 @@
 import { parse, render, renderSync } from "../src/index.ts";
-import { describe, it } from "jsr:@std/testing/bdd";
-import { expect } from "jsr:@std/expect";
+import { describe, it, expect } from "vite-plus/test";
 
 describe("svg", () => {
 	it("render as self-closing", async () => {

@@ -1,6 +1,5 @@
 import { parse, render } from "../src/index.ts";
-import { describe, it } from "jsr:@std/testing/bdd";
-import { expect } from "jsr:@std/expect";
+import { describe, it, expect } from "vite-plus/test";
 
 import Markdown from "markdown-it";
 

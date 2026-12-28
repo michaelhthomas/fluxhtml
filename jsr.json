@@ -1,0 +1,16 @@
+{
+	"name": "@michaelhthomas/fluxhtml",
+	"version": "1.2.0",
+	"license": "MIT",
+	"exports": {
+		".": "./src/index.ts",
+		"./jsx-runtime": "./src/jsx-runtime.ts",
+		"./jsx-dev-runtime": "./src/jsx-dev-runtime.ts",
+		"./selector": "./src/selector.ts",
+		"./transformers/sanitize": "./src/transformers/sanitize.ts",
+		"./transformers/swap": "./src/transformers/swap.ts"
+	},
+	"publish": {
+		"include": ["src/**/*.ts", "README.md", "LICENSE", "CHANGELOG.md"]
+	}
+}

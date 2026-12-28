@@ -1,7 +1,6 @@
 import { querySelector, querySelectorAll } from "../src/selector.ts";
 import { parse, render } from "../src/index.ts";
-import { test, describe, it } from "jsr:@std/testing/bdd";
-import { expect } from "jsr:@std/expect";
+import { test, describe, it, expect } from "vite-plus/test";
 
 test("sanity", () => {
 	expect(typeof querySelector).toBe("function");
@@ -13,7 +12,6 @@ describe("type selector", () => {
 		const input = "<h1>Hello world!</h1>";
 		const el = querySelector(parse(input), "h1");
 		expect(el).not.toBeNull();
-		// biome-ignore lint/style/noNonNullAssertion: test assertion
 		const output = await render(el!);
 		expect(output).toEqual(input);
 	});
@@ -69,9 +67,7 @@ describe("type selector", () => {
 		const el = querySelectorAll(parse(input), 'h1[data-test$=".com"]')[0];
 		expect(el).toBeDefined();
 		const output = await render(el);
-		expect(output).toEqual(
-			`<h1 data-test="awesomefoobar.com">Hello world!</h1>`,
-		);
+		expect(output).toEqual(`<h1 data-test="awesomefoobar.com">Hello world!</h1>`);
 	});
 	it("compound type attribute ^=", async () => {
 		const input = `<h1 data-test="awesomefoobar">Hello world!</h1><h1>No</h1>`;
@@ -89,15 +85,10 @@ describe("type selector", () => {
 	});
 	it("compound type attributes", async () => {
 		const input = `<h1 data-test="https://astro.com">Hello world!</h1><h1>No</h1>`;
-		const el = querySelectorAll(
-			parse(input),
-			'h1[data-test^="https://"][data-test$=.com]',
-		)[0];
+		const el = querySelectorAll(parse(input), 'h1[data-test^="https://"][data-test$=.com]')[0];
 		expect(el).toBeDefined();
 		const output = await render(el);
-		expect(output).toEqual(
-			`<h1 data-test="https://astro.com">Hello world!</h1>`,
-		);
+		expect(output).toEqual(`<h1 data-test="https://astro.com">Hello world!</h1>`);
 	});
 });
 
@@ -114,9 +105,7 @@ describe("list selector", () => {
 		const input = "<h1>Hello world!</h1><h2>Goodbye world!</h2>";
 		const els = querySelectorAll(parse(input), "h1, h2");
 		expect(els.length).toEqual(2);
-		const output = await (await Promise.all(els.map((el) => render(el)))).join(
-			"",
-		);
+		const output = await (await Promise.all(els.map((el) => render(el)))).join("");
 		expect(output).toEqual(input);
 	});
 });
@@ -231,9 +220,7 @@ describe("pseudo-class", () => {
 			"<h1><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span></h1>";
 		const els = querySelectorAll(parse(input), "span:nth-child(3n)");
 		expect(els.length).toBe(2);
-		const output = await (await Promise.all(els.map((el) => render(el)))).join(
-			"",
-		);
+		const output = await (await Promise.all(els.map((el) => render(el)))).join("");
 		expect(output).toEqual("<span>c</span><span>f</span>");
 	});
 	it("nth-child(n+4)", async () => {
@@ -241,9 +228,7 @@ describe("pseudo-class", () => {
 			"<h1><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span></h1>";
 		const els = querySelectorAll(parse(input), "span:nth-child(n+4)");
 		expect(els.length).toBe(3);
-		const output = await (await Promise.all(els.map((el) => render(el)))).join(
-			"",
-		);
+		const output = await (await Promise.all(els.map((el) => render(el)))).join("");
 		expect(output).toEqual("<span>d</span><span>e</span><span>f</span>");
 	});
 	it("nth-child(n + 4)", async () => {
@@ -251,9 +236,7 @@ describe("pseudo-class", () => {
 			"<h1><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span></h1>";
 		const els = querySelectorAll(parse(input), "span:nth-child(n + 4)");
 		expect(els.length).toBe(3);
-		const output = await (await Promise.all(els.map((el) => render(el)))).join(
-			"",
-		);
+		const output = await (await Promise.all(els.map((el) => render(el)))).join("");
 		expect(output).toEqual("<span>d</span><span>e</span><span>f</span>");
 	});
 	it("nth-child(2n+4)", async () => {
@@ -261,9 +244,7 @@ describe("pseudo-class", () => {
 			"<h1><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span></h1>";
 		const els = querySelectorAll(parse(input), "span:nth-child(2n+4)");
 		expect(els.length).toBe(2);
-		const output = await (await Promise.all(els.map((el) => render(el)))).join(
-			"",
-		);
+		const output = await (await Promise.all(els.map((el) => render(el)))).join("");
 		expect(output).toEqual("<span>d</span><span>f</span>");
 	});
 	it("nth-child(-n+3)", async () => {
@@ -271,22 +252,15 @@ describe("pseudo-class", () => {
 			"<h1><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span></h1>";
 		const els = querySelectorAll(parse(input), "span:nth-child(-n+3)");
 		expect(els.length).toBe(3);
-		const output = await (await Promise.all(els.map((el) => render(el)))).join(
-			"",
-		);
+		const output = await (await Promise.all(els.map((el) => render(el)))).join("");
 		expect(output).toEqual("<span>a</span><span>b</span><span>c</span>");
 	});
 	it("nth-child(n+3):nth-child(-n+5)", async () => {
 		const input =
 			"<h1><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span></h1>";
-		const els = querySelectorAll(
-			parse(input),
-			"span:nth-child(n+3):nth-child(-n+5)",
-		);
+		const els = querySelectorAll(parse(input), "span:nth-child(n+3):nth-child(-n+5)");
 		expect(els.length).toBe(3);
-		const output = await (await Promise.all(els.map((el) => render(el)))).join(
-			"",
-		);
+		const output = await (await Promise.all(els.map((el) => render(el)))).join("");
 		expect(output).toEqual("<span>c</span><span>d</span><span>e</span>");
 	});
 });
@@ -320,7 +294,6 @@ describe("components", () => {
 		const input = "<SomeComponent>Hello world!</SomeComponent>";
 		const el = querySelector(parse(input), "SomeComponent");
 		expect(el).not.toBeNull();
-		// biome-ignore lint/style/noNonNullAssertion: test assertion
 		const output = await render(el!);
 		expect(output).toEqual(input);
 	});

@@ -8,31 +8,39 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
     steps:
       - uses: googleapis/release-please-action@v4
         id: release
         with:
-          token: ${{secrets.RELEASE_PLEASE_TOKEN}}
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+
+  publish-npm:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Used for npm trusted publishing
+    steps:
       - uses: actions/checkout@v4
-        if: ${{ steps.release.outputs.release_created }}
-      - uses: actions/setup-node@v4
+      - uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          registry-url: "https://registry.npmjs.org/"
-          node-version: 20
-        if: ${{ steps.release.outputs.release_created }}
-      - uses: denoland/setup-deno@v2
+          node-version: "24"
+      # Staged versions must be approved by a maintainer before they are public
+      - run: pnpm stage publish
+
+  publish-jsr:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Used to authenticate with JSR
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          deno-version: v2.4.2
-        if: ${{ steps.release.outputs.release_created }}
-      - run: deno install
-        if: ${{ steps.release.outputs.release_created }}
-      - run: deno run -A scripts/build-npm.ts
-        if: ${{ steps.release.outputs.release_created }}
-      - run: npm publish
-        working-directory: ./npm
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
-        if: ${{ steps.release.outputs.release_created }}
-      - run: deno publish
-        if: ${{ steps.release.outputs.release_created }}
+          node-version: "24"
+      - run: pnpm exec jsr publish

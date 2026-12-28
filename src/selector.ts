@@ -22,19 +22,14 @@ import {
 	textContent,
 } from "./index.ts";
 
-type Adapter<Node, ElementNode extends Node> = Options<
-	Node,
-	ElementNode
->["adapter"];
+type Adapter<Node, ElementNode extends Node> = Options<Node, ElementNode>["adapter"];
 const astAdapter: Adapter<Node, ElementNode> = {
 	isTag(node) {
 		return node.type === ELEMENT_NODE;
 	},
 	existsOne(test, nodes) {
 		return nodes.some(
-			(checked) =>
-				this.isTag(checked) &&
-				(test(checked) || this.existsOne(test, checked.children)),
+			(checked) => this.isTag(checked) && (test(checked) || this.existsOne(test, checked.children)),
 		);
 	},
 	getAttributeValue(node, name) {
@@ -43,8 +38,7 @@ const astAdapter: Adapter<Node, ElementNode> = {
 	getChildren: (node) => (hasChildren(node) ? node.children : []),
 	getName: (node) => (node.name === Fragment ? "" : node.name),
 	getParent: (node) => node.parent,
-	getSiblings: (node) =>
-		node.type === DOCUMENT_NODE ? [node] : node.parent.children,
+	getSiblings: (node) => (node.type === DOCUMENT_NODE ? [node] : node.parent.children),
 	getText(node) {
 		return textContent(node);
 	},
@@ -73,11 +67,7 @@ const astAdapter: Adapter<Node, ElementNode> = {
 	findAll(test, nodes) {
 		return nodes
 			.filter(hasChildren)
-			.flatMap((n) =>
-				(this.isTag(n) && test(n) ? [n] : []).concat(
-					this.findAll(test, n.children),
-				),
-			);
+			.flatMap((n) => (this.isTag(n) && test(n) ? [n] : []).concat(this.findAll(test, n.children)));
 	},
 	findOne(test, nodes) {
 		let elem = null;
@@ -118,10 +108,7 @@ export function matches(node: ElementNode, selector: string): boolean {
  * @returns The first node which matches the given selector, or `null` if no
  *          nodes match
  */
-export function querySelector(
-	node: Node,
-	selector: string,
-): ElementNode | null {
+export function querySelector(node: Node, selector: string): ElementNode | null {
 	return selectOne(selector, node, options);
 }
 
