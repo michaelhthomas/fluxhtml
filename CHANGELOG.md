@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/michaelhthomas/fluxhtml/compare/fluxhtml-v1.2.0...fluxhtml-v1.3.0) (2026-12-29)
+
+
+### Features
+
+* add jsx-dev-runtime export ([46e5273](https://github.com/michaelhthomas/fluxhtml/commit/46e5273b05339fca2293a8152ba5613a82bb4785))
+
 ## [1.2.0](https://github.com/michaelhthomas/fluxhtml/compare/fluxhtml-v1.1.0...fluxhtml-v1.2.0) (2025-09-12)
 
 
